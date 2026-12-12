@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crown Saloon Namugongo - premium hair, beauty and grooming services in Namugongo, Uganda.">
+  <title>Crown Saloon Namugongo | Premium Beauty & Grooming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">
+    <span>Namugongo's home of beauty & confidence</span>
+    <div class="announcement-links">
+      <a href="tel:0705442299">0705 442 299</a>
+      <a href="tel:0775179666">0775 179 666</a>
+      <a href="https://wa.me/256705442299?text=Hello%20Crown%20Saloon%20Namugongo%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Crown Saloon Namugongo home">
+      <span class="brand-mark">C</span>
+      <span>
+        <strong>Crown</strong>
+        <small>Saloon Namugongo</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Open menu</span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a class="active" href="#top">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">Our story</a>
+      <a href="#style-ai">Style AI</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="header-book" href="#booking">Book an appointment</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Beauty, elevated</p>
+        <h1 id="hero-title">Where every look is <em>royal.</em></h1>
+        <p class="hero-copy">Expert styling, timeless beauty and a warm salon experience at the heart of Namugongo.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#booking">Reserve your crown</a>
+          <a class="button button-ghost" href="#services">Explore services</a>
+        </div>
+        <div class="hero-rating">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p><strong>Trusted local beauty destination</strong><br><span>Client-loved service</span></p>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Elegant beauty salon portrait">
+        <div class="hero-frame">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=88" alt="Stylist providing a professional beauty service">
+        </div>
+        <div class="open-card">
+          <span>Open today</span>
+          <strong>8:00 AM — 8:00 PM</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise-strip" aria-label="Our promises">
+      <div><span>01</span><p><strong>Expert hands</strong>Skilled beauty professionals</p></div>
+      <div><span>02</span><p><strong>Premium care</strong>Quality products and comfort</p></div>
+      <div><span>03</span><p><strong>Made for you</strong>Personalised appointments</p></div>
+    </section>
+
+    <section class="style-ai" id="style-ai">
+      <div class="daily-style">
+        <div class="daily-image">
+          <img id="daily-style-image" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=88" alt="Today's featured hairstyle">
+          <span id="daily-date">Style of the day</span>
+        </div>
+        <div class="daily-copy">
+          <p class="eyebrow dark">Fresh every day</p>
+          <h2 id="daily-name">Crown Goddess Braids</h2>
+          <p id="daily-description">Elegant braids with a polished finish, created for an effortlessly royal everyday look.</p>
+          <a class="text-link" href="#style-generator">Get this look <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="style-generator" id="style-generator">
+        <p class="eyebrow">Crown Style AI</p>
+        <h2>Find your next look.</h2>
+        <p>Choose your preferences and receive a personalised style recommendation.</p>
+
+        <form id="style-ai-form">
+          <label for="hair-length">Hair length</label>
+          <select id="hair-length" name="length">
+            <option>Short</option>
+            <option>Medium</option>
+            <option>Long</option>
+          </select>
+
+          <label for="hair-texture">Hair texture</label>
+          <select id="hair-texture" name="texture">
+            <option>Natural</option>
+            <option>Straight</option>
+            <option>Curly</option>
+            <option>Braided</option>
+          </select>
+
+          <label for="occasion">Occasion</label>
+          <select id="occasion" name="occasion">
+            <option>Everyday</option>
+            <option>Wedding</option>
+            <option>Party</option>
+            <option>Professional</option>
+          </select>
+
+          <button class="button button-gold" type="submit">Create my style</button>
+        </form>
+
+        <div class="ai-result" id="ai-result" aria-live="polite" hidden>
+          <span>Your Crown recommendation</span>
+          <h3 id="ai-style-name"></h3>
+          <p id="ai-style-description"></p>
+          <a class="button button-ghost-dark" href="#booking">Book this style</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Our services</p>
+          <h2>Beauty, styled around <em>you.</em></h2>
+        </div>
+        <p>From everyday polish to your most special moments, our specialists bring care, precision and style to every appointment.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <span class="service-number">01</span>
+          <div class="service-icon" aria-hidden="true">✦</div>
+          <h3>Hair Styling</h3>
+          <p>Cuts, braids, weaves, blowouts and occasion styling tailored to you.</p>
+          <a href="#booking">Book hair <span>→</span></a>
+        </article>
+        <article class="service-card featured">
+          <span class="service-number">02</span>
+          <div class="service-icon" aria-hidden="true">♛</div>
+          <h3>Makeup</h3>
+          <p>Soft, flawless and glamorous makeup for photos, events and celebrations.</p>
+          <a href="#booking">Book makeup <span>→</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-number">03</span>
+          <div class="service-icon" aria-hidden="true">◈</div>
+          <h3>Nails & Spa</h3>
+          <p>Fresh manicures, pedicures and relaxing treatments for polished confidence.</p>
+          <a href="#booking">Book spa <span>→</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-number">04</span>
+          <div class="service-icon" aria-hidden="true">◆</div>
+          <h3>Men's Grooming</h3>
+          <p>Sharp cuts, beard care and grooming for a clean, confident finish.</p>
+          <a href="#booking">Book grooming <span>→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=88" alt="Interior of a welcoming premium hair salon">
+        <div class="experience-badge"><strong>Premium</strong><span>beauty care</span></div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow dark">Welcome to Crown</p>
+        <h2>A place to look beautiful and feel <em>unstoppable.</em></h2>
+        <p>Crown Saloon is your neighbourhood destination for professional beauty and grooming. We combine skilled craftsmanship with a relaxed, welcoming atmosphere.</p>
+        <p>Every appointment begins by understanding your style, your occasion and your vision - then we create a look that feels completely yours.</p>
+        <div class="values">
+          <div><strong>Personal</strong><span>Advice and care</span></div>
+          <div><strong>Premium</strong><span>Products and tools</span></div>
+        </div>
+        <a class="text-link" href="#booking">Visit the salon <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading light-heading">
+        <div>
+          <p class="eyebrow">The Crown look</p>
+          <h2>Made to inspire.</h2>
+        </div>
+        <p>Fresh styles, elegant finishes and confidence from every angle.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-one">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85" alt="Professional hair styling">
+        </figure>
+        <figure class="gallery-two">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=85" alt="Beautiful makeup result">
+        </figure>
+        <figure class="gallery-three">
+          <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=85" alt="Modern salon beauty treatment">
+        </figure>
+        <figure class="gallery-four">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=85" alt="Elegant braided hairstyle">
+        </figure>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="booking-copy">
+        <p class="eyebrow">Appointments</p>
+        <h2>Ready for your<br><em>royal moment?</em></h2>
+        <p>Choose your preferred service and tell us when you would like to visit. We will confirm your appointment.</p>
+        <div class="booking-details">
+          <p><span>Location</span>Namugongo, Uganda</p>
+          <p><span>Open</span>Monday — Sunday, 8 AM — 8 PM</p>
+          <p><span>Call</span><a href="tel:0705442299">0705 442 299</a><br><a href="tel:0775179666">0775 179 666</a></p>
+        </div>
+      </div>
+      <form class="booking-form" id="booking-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Full name" required>
+
+        <div class="form-row">
+          <div>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+256..." required>
+          </div>
+          <div>
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+        </div>
+
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Choose a service</option>
+          <option>Hair Styling</option>
+          <option>Makeup</option>
+          <option>Nails & Spa</option>
+          <option>Men's Grooming</option>
+        </select>
+
+        <button class="button button-gold" type="submit">Request appointment</button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <span class="brand-mark">C</span>
+        <span><strong>Crown</strong><small>Saloon Namugongo</small></span>
+      </a>
+      <p>Premium beauty and grooming in the heart of Namugongo.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="#services">Services</a>
+      <a href="#about">Our story</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div>
+      <h3>Visit</h3>
+      <p>Namugongo, Uganda</p>
+      <p>Mon — Sun: 8 AM — 8 PM</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="tel:0705442299">0705 442 299</a>
+      <a href="tel:0775179666">0775 179 666</a>
+      <a href="https://wa.me/256705442299?text=Hello%20Crown%20Saloon%20Namugongo%2C%20I%20would%20like%20to%20make%20an%20appointment." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a href="mailto:hello@crownsaloon.co">hello@crownsaloon.co</a>
+      <a href="admin.html">Appointment terminal</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/256705442299?text=Hello%20Crown%20Saloon%20Namugongo%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat with Crown Saloon on WhatsApp">
+    <span aria-hidden="true">◉</span>
+    <strong>WhatsApp</strong>
+  </a>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.main-nav');
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      navigation.classList.toggle('open', !open);
+    });
+
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        navigation.classList.remove('open');
+      });
+    });
+
+    const dateInput = document.querySelector('#date');
+    const today = new Date();
+    dateInput.min = today.toISOString().split('T')[0];
+
+    document.querySelector('#booking-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.querySelector('#name').value.trim();
+      const message = document.querySelector('#form-message');
+      const formData = new FormData(event.target);
+      fetch('api.php?action=create', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name,
+          phone: formData.get('phone'),
+          date: formData.get('date'),
+          service: formData.get('service')
+        })
+      }).then(response => response.json()).then(data => {
+        if (!data.ok) throw new Error(data.error || 'Unable to submit appointment.');
+        message.textContent = `Thank you, ${name}. Appointment #${String(data.id).padStart(4, '0')} has been received.`;
+        event.target.reset();
+      }).catch(error => {
+        const request = [
+          'Hello Crown Saloon Namugongo, I would like to request an appointment.',
+          `Name: ${name}`,
+          `Phone: ${formData.get('phone')}`,
+          `Preferred date: ${formData.get('date')}`,
+          `Service: ${formData.get('service')}`
+        ].join('\n');
+        const whatsapp = document.createElement('a');
+        whatsapp.href = `https://wa.me/256705442299?text=${encodeURIComponent(request)}`;
+        whatsapp.target = '_blank';
+        whatsapp.rel = 'noopener';
+        whatsapp.textContent = 'Send your request on WhatsApp';
+        message.textContent = 'Online booking is unavailable here. ';
+        message.append(whatsapp);
+      });
+    });
+
+    const dailyStyles = [
+      {
+        name: 'Crown Goddess Braids',
+        description: 'Elegant braids with a polished finish, created for an effortlessly royal everyday look.',
+        image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=88'
+      },
+      {
+        name: 'Golden Halo Curls',
+        description: 'Soft volume, defined curls and warm movement inspired by confident celebration looks.',
+        image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=88'
+      },
+      {
+        name: 'The Namugongo Silk Finish',
+        description: 'A sleek, glossy finish with subtle lift, perfect for polished professional styling.',
+        image: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=88'
+      },
+      {
+        name: 'Modern Royal Ponytail',
+        description: 'Smooth, sculpted and elevated with a statement crown for instant glamour.',
+        image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=88'
+      },
+      {
+        name: 'Textured Crown Updo',
+        description: 'A graceful updo with natural texture, designed for weddings and special occasions.',
+        image: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=88'
+      }
+    ];
+
+    const dayNumber = Math.floor(Date.now() / 86400000);
+    const dailyStyle = dailyStyles[dayNumber % dailyStyles.length];
+    document.querySelector('#daily-name').textContent = dailyStyle.name;
+    document.querySelector('#daily-description').textContent = dailyStyle.description;
+    document.querySelector('#daily-style-image').src = dailyStyle.image;
+    document.querySelector('#daily-date').textContent = `Style of ${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(new Date())}`;
+
+    const styleRecommendations = {
+      'Short|Natural|Everyday': ['Textured Crown Crop', 'A natural short shape with soft texture, lightweight volume and easy daily styling.'],
+      'Short|Straight|Professional': ['Polished Mini Bob', 'A clean, structured bob with a glossy finish and low-maintenance shape.'],
+      'Medium|Natural|Wedding': ['Twisted Halo Crown', 'Natural twists wrapped into an elegant halo, finished with soft face-framing detail.'],
+      'Medium|Curly|Party': ['Defined Volume Layers', 'Bounce-enhancing layers with defined curls and a glamorous swept fringe.'],
+      'Long|Braided|Wedding': ['Royal Bridal Braids', 'Intricate low braids arranged around a raised crown for graceful occasion styling.'],
+      'Long|Straight|Everyday': ['Silk Layered Flow', 'Long blended layers with a smooth finish and easy movement.'],
+      'Long|Curly|Party': ['Voluminous Glam Waves', 'Full curls styled into flowing waves for a bold, celebratory finish.']
+    };
+
+    document.querySelector('#style-ai-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const length = document.querySelector('#hair-length').value;
+      const texture = document.querySelector('#hair-texture').value;
+      const occasion = document.querySelector('#occasion').value;
+      const key = `${length}|${texture}|${occasion}`;
+      let recommendation = styleRecommendations[key];
+
+      if (!recommendation) {
+        const styleNames = ['Modern Crown Layers', 'Namugongo Luxe Finish', 'Soft Sculpted Glam', 'Signature Royal Textures'];
+        const styleDescriptions = [
+          'A personalised layered shape balanced for your length, texture and occasion.',
+          'A smooth, elegant finish with face-framing detail and soft movement.',
+          'A sculpted style that combines polished structure with relaxed glamour.',
+          'Natural-inspired texture shaped into a confident, salon-ready look.'
+        ];
+        const seed = (length.length + texture.length + occasion.length) % styleNames.length;
+        recommendation = [styleNames[seed], styleDescriptions[seed]];
+      }
+
+      document.querySelector('#ai-style-name').textContent = recommendation[0];
+      document.querySelector('#ai-style-description').textContent = recommendation[1];
+      const result = document.querySelector('#ai-result');
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>

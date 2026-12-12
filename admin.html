@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Crown Saloon — Appointment Terminal</title>
+  <style>
+    :root{--maroon:#6f1023;--gold:#d6ae62;--cream:#f8f3ea;--ink:#24191b}
+    *{box-sizing:border-box}body{margin:0;background:#f3eee5;color:var(--ink);font-family:Arial,sans-serif}
+    .login{min-height:100vh;display:grid;place-items:center}.login-box{width:min(390px,calc(100% - 32px));padding:38px;background:#fff;border-top:5px solid var(--gold);box-shadow:0 18px 55px #42101c22}
+    .login h1{margin:0 0 8px;color:var(--maroon);font-family:Georgia,serif}.login p{margin:0 0 22px;color:#777}
+    input{width:100%;height:48px;padding:0 12px;border:1px solid #d8cdbc}button{border:0;cursor:pointer}
+    .login button{width:100%;height:48px;margin-top:12px;background:var(--maroon);color:#fff;font-weight:bold}.login-error{min-height:22px;color:#a11;margin-top:10px}
+    .dashboard{display:none;min-height:100vh}.topbar{height:78px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:var(--maroon);color:#fff;border-bottom:4px solid var(--gold)}
+    .topbar h1{margin:0;font-family:Georgia,serif}.topbar button{padding:10px 14px;background:transparent;border:1px solid #d6ae6288;color:#fff}
+    .content{padding:30px 5%}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat{padding:18px;background:#fff;border-left:4px solid var(--gold)}.stat strong{display:block;color:var(--maroon);font-size:28px}
+    .table-wrap{overflow:auto;background:#fff;border:1px solid #e1d7c7}table{width:100%;border-collapse:collapse}th,td{padding:14px;text-align:left;border-bottom:1px solid #eee7db}th{background:var(--cream);font-size:12px;text-transform:uppercase}td{font-size:14px}
+    .status{padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold;text-transform:uppercase}.new{background:#f7edcf;color:#80601b}.confirmed{background:#dbe9d7;color:#3a6a34}.completed{background:#e2e2e2;color:#555}.cancelled{background:#efd8d8;color:#8a3030}
+    select.action{height:34px;border:1px solid #d8cdbc;background:#fff}.empty{text-align:center;color:#777;padding:40px}
+    @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.topbar h1{font-size:20px}th,td{min-width:120px}}
+  </style>
+</head>
+<body>
+  <section class="login" id="login">
+    <form class="login-box" id="login-form">
+      <h1>Crown Terminal</h1>
+      <p>Sign in to manage appointments.</p>
+      <input id="password" type="password" placeholder="Admin password" required>
+      <button type="submit">Open terminal</button>
+      <div class="login-error" id="login-error" role="alert"></div>
+    </form>
+  </section>
+
+  <main class="dashboard" id="dashboard">
+    <header class="topbar">
+      <h1>Crown Appointment Terminal</h1>
+      <button type="button" id="logout">Sign out</button>
+    </header>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><span>Total</span><strong id="total">0</strong></div>
+        <div class="stat"><span>New</span><strong id="new-count">0</strong></div>
+        <div class="stat"><span>Confirmed</span><strong id="confirmed-count">0</strong></div>
+        <div class="stat"><span>Completed</span><strong id="completed-count">0</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Reference</th><th>Customer</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Received</th></tr></thead>
+          <tbody id="appointments"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const login = document.querySelector('#login');
+    const dashboard = document.querySelector('#dashboard');
+    async function loadAppointments() {
+      const response = await fetch('api.php?action=list');
+      if (response.status === 401) {
+        dashboard.style.display = 'none';
+        login.style.display = 'grid';
+        return;
+      }
+      const data = await response.json();
+      if (!data.ok) return;
+      const rows = data.appointments;
+      document.querySelector('#total').textContent = rows.length;
+      document.querySelector('#new-count').textContent = rows.filter(row => row.status === 'new').length;
+      document.querySelector('#confirmed-count').textContent = rows.filter(row => row.status === 'confirmed').length;
+      document.querySelector('#completed-count').textContent = rows.filter(row => row.status === 'completed').length;
+      document.querySelector('#appointments').innerHTML = rows.length ? rows.map(row => `
+        <tr>
+          <td>#${String(row.id).padStart(4, '0')}</td>
+          <td>${escapeHtml(row.customer_name)}</td>
+          <td><a href="https://wa.me/${whatsappNumber(row.phone)}" target="_blank" rel="noopener">${escapeHtml(row.phone)}</a></td>
+          <td>${escapeHtml(row.service)}</td>
+          <td>${escapeHtml(row.preferred_date)}</td>
+          <td><span class="status ${row.status}">${row.status}</span></td>
+          <td>
+            <select class="action" aria-label="Update status" onchange="updateStatus(${row.id}, this.value)">
+              ${['new','confirmed','completed','cancelled'].map(status => `<option value="${status}" ${status === row.status ? 'selected' : ''}>${status}</option>`).join('')}
+            </select>
+          </td>
+        </tr>`).join('') : '<tr><td class="empty" colspan="7">No appointments received yet.</td></tr>';
+    }
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value;
+      return div.innerHTML;
+    }
+    function whatsappNumber(phone) {
+      const digits = phone.replace(/\D/g, '');
+      return digits.startsWith('0') ? '256' + digits.slice(1) : digits;
+    }
+    async function updateStatus(id, status) {
+      await fetch('api.php?action=update', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ id, status })
+      });
+      loadAppointments();
+    }
+    let refreshTimer;
+    document.querySelector('#login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const password = document.querySelector('#password').value;
+      const response = await fetch('api.php?action=login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ password })
+      });
+      const data = await response.json();
+      if (!data.ok) {
+        document.querySelector('#login-error').textContent = data.error || 'Sign-in failed.';
+        return;
+      }
+      login.style.display = 'none';
+      dashboard.style.display = 'block';
+      document.querySelector('#password').value = '';
+      loadAppointments();
+      refreshTimer = setInterval(loadAppointments, 30000);
+    });
+    document.querySelector('#logout').addEventListener('click', async () => {
+      await fetch('api.php?action=logout');
+      clearInterval(refreshTimer);
+      dashboard.style.display = 'none';
+      login.style.display = 'grid';
+    });
+  </script>
+</body>
+</html>
